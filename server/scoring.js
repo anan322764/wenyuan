@@ -59,3 +59,29 @@ export function evaluate(question, answer) {
     caution,
   }
 }
+
+/**
+ * 汇总一份训练报告的关键指标。
+ *
+ * 只统计已作答的题（score 不为 null），未作答的题不参与平均分，
+ * 这样中途放弃的题不会把分数拉低。
+ *
+ * @param {Array<{score: number|null, pointId: string}>} items
+ * @returns {{average: number, answeredCount: number, masteredCount: number,
+ *   reviewCount: number, coveredPointCount: number, weakItems: Array}}
+ */
+export function summarizeAnswers(items = []) {
+  const answered = items.filter((item) => item.score !== null && item.score !== undefined)
+  const average = answered.length
+    ? Math.round(answered.reduce((sum, item) => sum + item.score, 0) / answered.length)
+    : 0
+
+  return {
+    average,
+    answeredCount: answered.length,
+    masteredCount: answered.filter((item) => item.score >= 80).length,
+    reviewCount: answered.filter((item) => item.score < 60).length,
+    coveredPointCount: new Set(answered.map((item) => item.pointId)).size,
+    weakItems: answered.filter((item) => item.score < 60),
+  }
+}
