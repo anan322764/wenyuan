@@ -1,0 +1,41 @@
+:root {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  color: #24312e;
+  background: #f3f1ea;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #20322e;
+  --ink-soft: #3d514b;
+  --forest: #1f4d43;
+  --forest-strong: #173d35;
+  --mint: #dcebe2;
+  --mint-strong: #8dbba5;
+  --cream: #f3f1ea;
+  --paper: #fbfaf6;
+  --white: #ffffff;
+  --line: #deded5;
+  --line-soft: #ebeae3;
+  --muted: #7b837f;
+  --muted-2: #a2a8a4;
+  --coral: #d9694d;
+  --coral-soft: #f7e4dc;
+  --sand: #d8b36d;
+  --sand-soft: #f5ecd8;
+  --blue: #547c8b;
+  --blue-soft: #e5eef1;
+  --shadow: 0 20px 55px rgba(37, 48, 43, 0.08);
+  --shadow-soft: 0 10px 28px rgba(37, 48, 43, 0.06);
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--cream); }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--cream); }
+button, input, textarea { font: inherit; }
+button { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid rgba(84, 124, 139, 0.24); outline-offset: 2px; }
+button { border: 0; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+#root { min-height: 100vh; }
+::selection { background: #c7dfd2; color: var(--forest-strong); }
