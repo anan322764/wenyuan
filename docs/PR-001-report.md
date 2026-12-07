@@ -44,8 +44,8 @@ Closes #8（US-8 训练报告统计口径）
 
 ```text
 $ npm test
-ℹ tests 31
-ℹ pass 31
+ℹ tests 30
+ℹ pass 30
 ℹ fail 0
 
 $ npm run lint
