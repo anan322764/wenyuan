@@ -1,0 +1,53 @@
+name: 功能需求
+description: 用 Given-When-Then 写清验收标准，再开始实现
+title: "[US] "
+labels: ["requirement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        需求先契约化：写清场景和验收标准，AI 才能生成可验证的代码。
+
+  - type: textarea
+    id: story
+    attributes:
+      label: 用户故事
+      description: 作为【角色】，我希望【做什么】，以便【获得什么价值】
+      placeholder: 作为考生，我希望答错方向时收到提醒，以便及时纠正理解。
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准（Given-When-Then）
+      description: 至少覆盖正常路径和一个边界/异常路径
+      value: |
+        场景 1：
+          Given
+          When
+          Then
+
+        场景 2（边界）：
+          Given
+          When
+          Then
+      render: gherkin
+    validations:
+      required: true
+
+  - type: textarea
+    id: tests
+    attributes:
+      label: 对应测试文件
+      description: 这个需求由哪个测试文件覆盖
+      placeholder: test/scoring.test.js
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: 明确不做什么
+      description: 防止 AI 自由发挥、顺手重构
+      placeholder: 本次不改前端界面，不做历史数据迁移。
