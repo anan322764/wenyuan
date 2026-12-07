@@ -8,7 +8,7 @@ import express from 'express'
 import { hashPassword, requireAuth, signToken, verifyPassword } from './auth.js'
 import { getEbook } from './content/ebooks.js'
 import { bootstrap, db } from './db.js'
-import { evaluate } from './scoring.js'
+import { evaluate, summarizeAnswers } from './scoring.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '..')
@@ -141,10 +141,14 @@ function buildReport(sessionId) {
     }
   })
 
-  const answered = items.filter((item) => item.score !== null)
-  const average = answered.length
-    ? Math.round(answered.reduce((sum, item) => sum + item.score, 0) / answered.length)
-    : 0
+  const {
+    average,
+    answeredCount,
+    masteredCount,
+    reviewCount,
+    coveredPointCount,
+    weakItems,
+  } = summarizeAnswers(items)
 
   return {
     session: {
@@ -159,12 +163,12 @@ function buildReport(sessionId) {
     },
     average,
     questionCount: items.length,
-    answeredCount: answered.length,
-    masteredCount: answered.filter((item) => item.score >= 80).length,
-    reviewCount: answered.filter((item) => item.score < 60).length,
-    coveredPointCount: new Set(answered.map((item) => item.pointId)).size,
+    answeredCount,
+    masteredCount,
+    reviewCount,
+    coveredPointCount,
     items,
-    weakItems: answered.filter((item) => item.score < 60),
+    weakItems,
   }
 }
 
