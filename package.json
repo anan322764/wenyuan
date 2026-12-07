@@ -10,8 +10,8 @@
     "serve": "node server/index.js",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --test",
-    "test:watch": "node --test --watch",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:watch": "node --test --watch \"test/**/*.test.js\"",
     "preview": "vite preview"
   },
   "dependencies": {
