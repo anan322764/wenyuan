@@ -44,7 +44,7 @@
 
 **验证**：PR 上 CI（run #4）与 main 上 CI（run #3）均为 success；对应 Issue [#2](https://github.com/anan322764/wenyuan/issues/2)。
 
-## 审查 #3：文档 PR #2「docs: 补齐课程要求的过程性文档」
+## 审查 #3：文档 PR #5「docs: 补齐课程要求的过程性文档」
 
 | 项 | 内容 |
 | --- | --- |

@@ -102,7 +102,7 @@ $ npm run build
 - 修复提交 `5ab9dd2` 将测试脚本收窄为 `node --test "test/**/*.test.js"`；
 - CI 配置：Node 24、`npm ci`、`npm test`、`npm run lint`、`npm run build`。
 
-> 本次文档 PR（PR #2）会再次触发 CI，结果可在 PR 的 Checks 中查看。
+> 本次文档 PR（PR #5）会再次触发 CI，结果可在 PR 的 Checks 中查看。
 
 ## 4. 功能验收（手工走查）
 
