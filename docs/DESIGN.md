@@ -30,8 +30,27 @@
    ▼
 SQLite（node:sqlite，server/data/wenyuan.db）
    
-GitHub Actions：push / PR → npm ci → npm test → npm run lint → npm run build
+GitHub Actions：push / PR → npm ci → npm test → npm run lint → npm run build → 功能测试
 ```
+
+### 2.1 界面原型
+
+原型以 10 张界面截图保存在 `docs/screens/`（可用 `node scripts/ui-shots.mjs` 重拍），覆盖从登录到报告的完整路径：
+
+| # | 原型 | 截图 | 对应模块 / 接口 |
+| --- | --- | --- | --- |
+| 1 | 登录 / 注册 | [01-login.png](screens/01-login.png) | `src/App.tsx` 登录视图；`/api/auth/*` |
+| 2 | 学习方向 | [02-track.png](screens/02-track.png) | 方向选择；`PATCH /api/me/track` |
+| 3 | 课程中心 | [03-dashboard.png](screens/03-dashboard.png) | 课程卡片与统计；`GET /api/courses` |
+| 4 | 知识点预览 | [04-knowledge.png](screens/04-knowledge.png) | 训练范围选择 |
+| 5 | 知识图谱 | [05-graph.png](screens/05-graph.png) | `src/KnowledgeGraph.tsx`；图谱边 |
+| 6 | 训练设置 | [06-setup.png](screens/06-setup.png) | 模式 / 题量 / 难度 |
+| 7 | 闭卷答题 | [07-quiz.png](screens/07-quiz.png) | 会话与答题提交 |
+| 8 | 要素反馈 | [08-feedback.png](screens/08-feedback.png) | `server/scoring.js` 的评分与反馈 |
+| 9 | 训练报告 | [09-report.png](screens/09-report.png) | `summarizeAnswers()` 与 `buildReport()` |
+| 10 | 报告详情 | [10-report-detail.png](screens/10-report-detail.png) | 逐题诊断、原文依据与追问 |
+
+> 原型与当前实现保持一致；界面改动后重新运行 `scripts/ui-shots.mjs` 覆盖同一组截图，并在 `docs/REVIEW.md` 记录审查。
 
 ## 3. 模块职责
 

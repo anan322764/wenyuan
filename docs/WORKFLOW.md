@@ -13,7 +13,7 @@
 | 3. 原型与设计 | 需求契约 | **AI**：辅助画页面草图、给出接口设计、数据表结构方案；**人**：确认页面流程、数据结构、技术栈（前端 + 后端） | 页面草图、接口说明、数据库设计（`docs/DESIGN.md`、`docs/architecture.png`） | 整体方案小组确认完毕 | 设计文档 + 架构图 |
 | 4. 本地协同开发 | 设计文档 + 契约 | **AI**：辅助编写前端页面、后端接口、代码补全、报错调试；**人**：核对业务逻辑、抽查功能、代码规范 | 可运行的问源 Web 代码、本地自测记录 | 本地可以正常运行、基础功能可用 | VS Code + Git 本地仓库；`npm run dev`；`scripts/doctor.mjs` 自检 |
 | 5. 版本协作 & PR | 可运行代码 | **AI**：辅助编写符合 Conventional Commits 的提交信息与 PR 描述；**人**：在特性分支开发、提交 PR、小组代码评审、决定合并 | commit 记录、PR 评审记录（`docs/REVIEW.md`、PR #1） | 评审通过，等待 CI 检查 | Git 分支 + GitHub PR；Issue 模板 / PR 模板 |
-| 6. 测试 + CI 自动化 | PR / 代码变更 | **AI**：辅助编写单元测试、生成测试用例、分析报错日志；**人**：检查测试结果、排查 CI 流水线报错、确认测试是否达标 | 单元测试代码（`test/`）、CI 运行结果（Actions） | 测试通过，CI 绿灯 | `npm test`、`npm run lint`、`npm run build`；GitHub Actions；缺陷跟踪用 GitHub Issues |
+| 6. 测试 + CI 自动化 | PR / 代码变更 | **AI**：辅助编写单元测试、生成测试用例、分析报错日志；**人**：检查测试结果、排查 CI 流水线报错、确认测试是否达标 | 单元测试代码（`test/`）、接口冒烟结果、CI 运行结果（Actions） | 测试通过，CI 绿灯 | `npm test`、`npm run lint`、`npm run build`、`scripts/smoke-test.mjs`；GitHub Actions；缺陷跟踪用 GitHub Issues |
 
 > 说明：图中的顺序是「先契约、再实现、后测试 + CI」；实际执行时 CI 从 PR 创建起就会运行，测试与实现通过 PR 反复迭代，这属于同一流程内的反馈循环。
 
@@ -107,10 +107,10 @@ node scripts/doctor.mjs
 | `npm test` | 运行 `test/**/*.test.js` 下 30 个用例 | `package.json` |
 | `npm run lint` | oxlint 检查（React / TypeScript / oxc 规则） | `.oxlintrc.json` |
 | `npm run build` | `tsc -b` 类型检查 → `vite build` 产出 `dist/` | `package.json`、`vite.config.ts` |
-| push 到 main / 任意 PR | 安装依赖 → 单元测试 → 静态检查 → 构建，任一失败即红灯 | `.github/workflows/ci.yml` |
+| push 到 main / 任意 PR | 安装依赖 → 单元测试 → 静态检查 → 构建 → 功能测试（启动后端后执行 `scripts/smoke-test.mjs`），任一失败即红灯 | `.github/workflows/ci.yml` |
 | 合并到 main 前 | 必须通过 CI 检查「测试 / 静态检查 / 构建」 | GitHub 分支保护 |
 | 内容变更后 | `node scripts/validate-content.mjs` / `audit-content.mjs` 校验结构、id 唯一、引用关系 | `scripts/` |
-| 接口验收 | `node scripts/smoke-test.mjs`（需后端已启动） | `scripts/smoke-test.mjs` |
+| 接口验收 | `node scripts/smoke-test.mjs`（本地需先启动后端；CI 中自动启动后端执行） | `scripts/smoke-test.mjs` |
 | 缺陷 | GitHub Issue 记录现象 / 原因 / 修复，修复提交与 PR 关联后关闭 | GitHub Issues |
 
 ## 5. 人机分工

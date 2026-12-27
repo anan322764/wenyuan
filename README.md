@@ -19,6 +19,8 @@
 | [实践总结与反思（组内成员）](docs/Reflection-组内成员.md) | 个人实践总结与反思 |
 | [个人贡献说明（组内成员）](docs/个人贡献说明-组内成员.md) | 前端开发 + 质量保障 |
 | [个人贡献说明（组内成员）](docs/个人贡献说明-组内成员.md) | 后端与内容 + 流程文档 |
+| [提交要求对照表](docs/CHECKLIST.md) | 课程提交要求 → 对应材料 的逐项对照 |
+| [个人材料（Word）](docs/个人材料/) | 两份个人贡献说明与两份实践总结的 Word 版 |
 
 ## 工作流与架构
 
@@ -215,7 +217,7 @@
 ## 技术栈
 
 - 前端：React 19 + TypeScript + Vite 8 + lucide-react
-- 后端：Node 24 + Express 5 + 内置 `node:sqlite`（无需原生编译）
+- 后端：Node 22+（推荐 24）+ Express 5 + 内置 `node:sqlite`（无需原生编译）
 - 鉴权：`node:crypto` 实现的 scrypt 密码哈希与 HS256 JWT
 - 开发期通过 Vite 代理把 `/api` 转发到 8787 端口，前后端同源，无 CORS 问题
 
