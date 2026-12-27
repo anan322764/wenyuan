@@ -16,7 +16,7 @@
 | 静态检查 | 代码规范与常见错误（React / TypeScript / oxc 规则） | oxlint | 是（CI 运行） |
 | 构建检查 | 类型检查与前端打包 | `tsc -b` + `vite build` | 是（CI 运行） |
 | 内容校验 | 结构、id 唯一、引用关系、答案覆盖 | `scripts/validate-content.mjs`、`audit-content.mjs` | 手动 / 可按需接入 |
-| 接口冒烟 | 注册 → 登录 → 选方向 → 取课 → 建会话 → 答题 → 评分 → 结束 → 报告 | `scripts/smoke-test.mjs`（需后端已启动） | 手动 |
+| 接口冒烟 | 注册 → 登录 → 选方向 → 取课 → 建会话 → 答题 → 评分 → 结束 → 报告 | `scripts/smoke-test.mjs`（CI 中先启动后端，再执行） | 是（CI 运行） |
 | 界面巡检 | 10 个页面截图（登录、方向、课程、知识点、图谱、设置、答题、反馈、报告、报告详情） | `scripts/ui-shots.mjs` | 手动，产物在 `docs/screens/` |
 
 ## 2. 单元测试用例
@@ -100,9 +100,9 @@ $ npm run build
 
 - 前两次失败的原因与修复见 [Issue #2](https://github.com/anan322764/wenyuan/issues/2)：`node --test` 把 `scripts/smoke-test.mjs` 当成测试文件执行，而它需要手工启动的后端服务；
 - 修复提交 `5ab9dd2` 将测试脚本收窄为 `node --test "test/**/*.test.js"`；
-- CI 配置：Node 24、`npm ci`、`npm test`、`npm run lint`、`npm run build`。
+- CI 配置：Node 24、`npm ci`、`npm test`、`npm run lint`、`npm run build`，以及「功能测试（接口冒烟）」步骤（启动后端 → 等待 `/api/health` → 执行 `node scripts/smoke-test.mjs`）。
 
-> 本次文档 PR（PR #5）会再次触发 CI，结果可在 PR 的 Checks 中查看。
+> 后续的过程文档 PR 与功能改动 PR 同样会触发 CI，结果可在对应 PR 的 Checks 中查看。
 
 ## 4. 功能验收（手工走查）
 
@@ -120,7 +120,7 @@ $ npm run build
 | 要素批改 | 分数、matched / missing、反馈、混淆提醒、原文依据、追问 | `08-feedback.png` |
 | 训练报告 | 平均分、掌握 / 待复习、用时、逐题诊断、下一轮建议 | `09-report.png`、`10-report-detail.png` |
 
-接口冒烟（本地 8787 端口）：
+接口冒烟（本地 8787 端口；CI 中会启动后端自动执行）：
 
 ```text
 $ node scripts/smoke-test.mjs
@@ -147,4 +147,5 @@ $ node scripts/smoke-test.mjs
 
 - 核心逻辑（评分、鉴权、内容完整性、报告汇总）均有单元测试覆盖，30/30 通过；
 - 静态检查与构建均通过，CI 在 main 与 PR 上为绿灯；
+- 接口冒烟（功能测试）在 CI 中自动执行：启动后端 → 等待 `/api/health` → 运行 `scripts/smoke-test.mjs`；
 - 发现的缺陷均已在 Issue 中记录并验证修复。

@@ -36,3 +36,13 @@ jobs:
 
       - name: 构建前端
         run: npm run build
+
+      - name: 功能测试（接口冒烟）
+        run: |
+          node server/index.js &
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8787/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8787/api/health
+          node scripts/smoke-test.mjs
