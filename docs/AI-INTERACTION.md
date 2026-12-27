@@ -16,7 +16,7 @@
 | P2 | 评分算法测试 | 「为 `server/scoring.js` 的 `evaluate()` 写 `node:test` 单元测试，覆盖：要素全覆盖、空答案、部分命中、空格与中英文标点归一化、分数 6–96 区间、混淆提醒触发与不触发、返回结构；不引入第三方依赖，只改 `test/`。」 | `test/scoring.test.js`（8 个用例） | 修正 1 处预期断言（见 4.2） |
 | P3 | 鉴权测试 | 「为 `server/auth.js` 写单元测试：同一密码两次哈希不同但都能校验；错误密码与损坏记录被拒绝；令牌签发 / 验证；篡改负载或签名失败；格式非法返回 null；鉴权中间件 401 与放行。」 | `test/auth.test.js`（8 个用例） | 确认中间件测试使用假 req/res，不启动服务 |
 | P4 | 内容完整性测试 | 「为 `server/content/` 写完整性测试：14 门课 4/5/5、每门 6 知识点 10 题、id 全局唯一、引用不悬空、每题至少一条要素且有别名、误区配置完整、只有高中四门可跳电子书。」 | `test/content.test.js`（7 个用例） | 核对测试数字与内容文件一致 |
-| P5 | 重构 + 测试（PR #1） | 「把 `buildReport()` 里的统计逻辑抽成纯函数 `summarizeAnswers()`，保持行为不变；补 7 个边界用例（空数据、未作答、取整、阈值、去重、顺序、满分）；开特性分支，用 Conventional Commits 提交。」 | `server/scoring.js`、`server/index.js`、`test/report.test.js`、README US-8 | 确认未作答口径与原实现一致；补「60 分不算复习」断言 |
+| P5 | 重构 + 测试（PR） | 「把 `buildReport()` 里的统计逻辑抽成纯函数 `summarizeAnswers()`，保持行为不变；补 7 个边界用例（空数据、未作答、取整、阈值、去重、顺序、满分）；开特性分支，用 Conventional Commits 提交。」 | `server/scoring.js`、`server/index.js`、`test/report.test.js`、README US-8 | 确认未作答口径与原实现一致；补「60 分不算复习」断言 |
 | P6 | 持续集成 | 「为仓库添加 GitHub Actions：push 到 main 与所有 PR 触发；Node 24；`npm ci` 后依次 `npm test`、`npm run lint`、`npm run build`；只读权限。」 | `.github/workflows/ci.yml` | 确认锁定文件可用、三步骤顺序合理 |
 | P7 | CI 排障 | 「CI 在单元测试步骤失败，日志显示 `test at scripts/smoke-test.mjs:1:1`。找出原因并修复，不要改业务代码。」 | 定位 `node --test` 的自动发现规则，修改 `package.json` 的 test 脚本 | 确认只改测试范围、smoke-test 仍可手动运行 |
 | P8 | 过程文档补齐 | 「按课程个人大作业要求与仓库现状，补齐缺失的过程性文档（Spec、设计、工作流、测试报告、AI 记录、反思、贡献说明），并补充 Issue 跟踪与代码审查记录。」 | `docs/` 下各文档、Issue #2–#4 | 本人补充个人职责，组内复核（个人材料另行提交） |
@@ -30,9 +30,9 @@
 | 2026-12-07 | 测试建设 | 确认测试范围与"零依赖"要求 | 编写评分 / 鉴权 / 内容 / 报告测试，共 30 个用例 | 提交 `b097d7d`、`49fdfb3`、`3a1ee8f`、`2cf7a0b` |
 | 2026-12-07 | 契约与规范 | 确认需求范围与 AI 协作边界 | 写 README 需求契约、`prompt_contract.md`、Issue / PR 模板 | 提交 `1a4a0ee`、`c1f3036`、`bb157a7` |
 | 2026-12-07 | CI | 确认 CI 步骤与 Node 版本 | 添加 workflow；首次运行失败后定位 `smoke-test.mjs` 误识别 | 提交 `43e5a3c`、`5ab9dd2` |
-| 2026-12-07 | 功能分支 | 审阅 PR #1 描述，点击合并 | 抽出 `summarizeAnswers()` 并补测试，起草 PR 描述与 AI 贡献比例 | PR #1，合并提交 `e08e10c` |
-| 2026-12-26 | 图表入库 | 提供工作流图与架构图 | 写入 `docs/` 并在 README 引用 | 提交 `166e237` |
-| 2026-12-26 | 过程文档 | 确认这是小组项目，要求按个人大作业要求补齐 | 新增 Spec、设计、工作流、测试报告、AI 记录、编码规范、审查记录、反思、贡献说明；创建 Issue #2–#4；启用分支保护 | PR #5 |
+| 2026-12-07 | 功能分支 | 审阅 PR 描述，点击合并 | 抽出 `summarizeAnswers()` 并补测试，起草 PR 描述与 AI 贡献比例 | PR，合并提交 `b2763d9` |
+| 2026-12-26 | 图表入库 | 提供工作流图与架构图 | 写入 `docs/` 并在 README 引用 | 提交 `46d6aa0` |
+| 2026-12-26 | 过程文档 | 确认这是小组项目，要求按个人大作业要求补齐 | 新增 Spec、设计、工作流、测试报告、AI 记录、编码规范、审查记录、反思、贡献说明；创建 Issue #2–#4；启用分支保护 | PR |
 
 ## 3. 人工修改与结论
 
@@ -49,10 +49,10 @@
 
 ### 4.1 CI 把 smoke 脚本当成单元测试
 
-- 现象：PR #1 第一次 CI 在「单元测试」步骤失败，日志出现 `test at scripts/smoke-test.mjs:1:1`；
+- 现象：PR 第一次 CI 在「单元测试」步骤失败，日志出现 `test at scripts/smoke-test.mjs:1:1`；
 - 原因：`node --test` 的默认发现规则会执行文件名以 `-test.mjs` 结尾的脚本，而 `smoke-test.mjs` 需要本机后端服务；
 - 修正：把 `npm test` 收窄为 `node --test "test/**/*.test.js"`（提交 `5ab9dd2`）；
-- 验证：PR 与 main 的 CI 转为成功（run #3、#4、#5）；记录见 Issue #2。
+- 验证：PR 与 main 的 CI 转为成功；记录见 Issue #2。
 
 ### 4.2 测试断言写错了预期
 

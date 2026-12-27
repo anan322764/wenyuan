@@ -14,7 +14,7 @@
 | AI 协作规范、关键提示词和交互记录 | 关键提示词 P1–P9、交互时间线、翻车与修正 | [prompt_contract.md](../prompt_contract.md)、[AI-INTERACTION.md](AI-INTERACTION.md) |
 | 项目实践总结与个人反思 | 按课程要求由本人另行提交（不放入公开仓库，避免公开个人信息） | — |
 | 个人贡献说明（每位同学独立提交） | 按课程要求由本人另行提交（不放入公开仓库） | — |
-| Git 提交、分支与合并请求（PR）记录 | 提交历史（Conventional Commits）、特性分支、PR #1 / #5 / #6、`main` 分支保护 | GitHub 仓库的 Commits / Pull requests 页 |
+| Git 提交、分支与合并请求（PR）记录 | 提交历史（Conventional Commits）、特性分支、PR、`main` 分支保护 | GitHub 仓库的 Commits / Pull requests 页 |
 | 代码审查意见及处理结果 | 3 次审查的意见、级别、处理与验证，问题跟踪汇总 | [REVIEW.md](REVIEW.md)（另见 PR 评论） |
 | 测试用例 | 30 个单元测试；内容校验与接口冒烟脚本 | [test/](../test/)、[scripts/smoke-test.mjs](../scripts/smoke-test.mjs) |
 | 测试报告 | 用例清单、执行结果、CI 运行记录、缺陷记录、已知限制 | [TEST-REPORT.md](TEST-REPORT.md) |
@@ -32,7 +32,7 @@
 
 | 要求 | 对应材料 |
 | --- | --- |
-| 先确认需求规格和验收标准，再设计、编码和测试；需求变化时更新规格 | [SPEC.md](SPEC.md) 的需求范围与变更记录（US-8 由 PR #1 引入） |
+| 先确认需求规格和验收标准，再设计、编码和测试；需求变化时更新规格 | [SPEC.md](SPEC.md) 的需求范围与变更记录（US-8 由 PR 引入） |
 | 说明工具和插件如何衔接、自动执行任务 | [WORKFLOW.md](WORKFLOW.md) 第 4 节「自动化与工具衔接」、`.github/workflows/ci.yml` |
 | 评分侧重流程执行与软件质量 | [REVIEW.md](REVIEW.md)、[TEST-REPORT.md](TEST-REPORT.md)、Issue 与 PR 记录 |
 | 每位同学的作业总结结尾写一句基本判断 | 见本人另行提交的实践总结 |

@@ -8,12 +8,12 @@
 > 说明：本仓库由小组两名成员共用 GitHub 账号 `anan322764` 提交，无法由同一账号对自己提交的 PR 做 Approve；
 > 审查以本文档 + PR 讨论记录为准，审查人按各次审查的实际负责人记录。
 
-## 审查 #1：PR #1「refactor(report): extract testable report summary」
+## 审查 #1：PR「refactor(report): extract testable report summary」
 
 | 项 | 内容 |
 | --- | --- |
 | 范围 | 4 个提交（`ab1b218`、`2cf7a0b`、`80b1a7e`、`854e129`），5 个文件，+197 / −10 |
-| 合并提交 | `e08e10c` |
+| 合并提交 | `b2763d9` |
 | 审查人 | 组内成员（主审）+ 作者自查 + AI 辅助检查 |
 | 结论 | 通过，CI 绿灯后合并 |
 
@@ -42,9 +42,9 @@
 | 2 | `"test/**/*.test.js"` 在 Windows 与 Linux 上是否都能被 Node 正确展开？ | 是，由 Node 自行展开；本地 Windows 与 CI（Linux）均验证通过 |
 | 3 | `scripts/smoke-test.mjs` 还能手动跑吗？ | 可以，`node scripts/smoke-test.mjs` 不变 |
 
-**验证**：PR 上 CI（run #4）与 main 上 CI（run #3）均为 success；对应 Issue [#2](https://github.com/anan322764/wenyuan/issues/2)。
+**验证**：PR 与 main 上的 CI 均为 success；对应 Issue [#2](https://github.com/anan322764/wenyuan/issues/2)。
 
-## 审查 #3：文档 PR #5「docs: 补齐课程要求的过程性文档」
+## 审查 #3：文档 PR「docs: 补齐课程要求的过程性文档」
 
 | 项 | 内容 |
 | --- | --- |
@@ -74,7 +74,7 @@
 
 | 问题 | 来源 | 状态 | 关联 Issue / 提交 |
 | --- | --- | --- | --- |
-| CI 把 `scripts/smoke-test.mjs` 当作单元测试执行 | PR #1 首次 CI 失败 | 已修复并验证 | [#2](https://github.com/anan322764/wenyuan/issues/2) / `5ab9dd2` |
-| 报告统计逻辑内联在路由中，无法单测 | 自查 | 已修复并验证 | [#3](https://github.com/anan322764/wenyuan/issues/3) / PR #1 |
+| CI 把 `scripts/smoke-test.mjs` 当作单元测试执行 | PR 首次 CI 失败 | 已修复并验证 | [#2](https://github.com/anan322764/wenyuan/issues/2) / `5ab9dd2` |
+| 报告统计逻辑内联在路由中，无法单测 | 自查 | 已修复并验证 | [#3](https://github.com/anan322764/wenyuan/issues/3) / PR |
 | main 缺少分支保护 | 自查 | 已启用 required status checks | [#4](https://github.com/anan322764/wenyuan/issues/4) |
 | PR 描述用例数 31 与实际 30 不一致 | 审查 #1 意见 5 | 已修正 | `854e129` |
