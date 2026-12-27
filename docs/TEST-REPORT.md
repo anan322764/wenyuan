@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 测试对象 | `main` 分支（`166e237` 及之后的过程文档提交不影响功能） |
+| 测试对象 | `main` 分支（`46d6aa0` 及之后的过程文档提交不影响功能） |
 | 测试框架 | Node 内置 `node:test` + `node:assert/strict` |
 | 运行命令 | `npm test`（CI 相同） |
 | 最近结果 | 30 个用例，30 通过 / 0 失败 |
@@ -59,7 +59,7 @@
 | 6 | US-6 评分要素：配置了误区的题目必须同时给出触发词与正确要素 |
 | 7 | US-7 电子书：只有配置了正版链接的高中课程可以跳转 |
 
-### 2.4 `test/report.test.js`（7 个，PR #1 新增）
+### 2.4 `test/report.test.js`（7 个，PR 新增）
 
 | # | 用例 |
 | --- | --- |
@@ -90,19 +90,11 @@ $ npm run build
 
 ### 3.2 CI 运行记录（GitHub Actions）
 
-| # | 触发 | 提交 | 结果 | 链接 |
-| --- | --- | --- | --- | --- |
-| 1 | push main | `6acf394` | ❌ failure | https://github.com/anan322764/wenyuan/actions/runs/47740484986 |
-| 2 | PR #1 | `1d6a505` | ❌ failure | https://github.com/anan322764/wenyuan/actions/runs/47740751588 |
-| 3 | push main | `5ab9dd2` | ✅ success | https://github.com/anan322764/wenyuan/actions/runs/47753443301 |
-| 4 | PR #1 | `854e129` | ✅ success | https://github.com/anan322764/wenyuan/actions/runs/47753460237 |
-| 5 | 合并后的 main | `e08e10c` | ✅ success | https://github.com/anan322764/wenyuan/actions/runs/47753709122 |
+CI 配置：`.github/workflows/ci.yml`，push 到 main 与所有 PR 触发，Node 24；步骤依次为
+`npm ci` → `npm test` → `npm run lint` → `npm run build` → 功能测试（启动后端并执行 `scripts/smoke-test.mjs`）。
 
-- 前两次失败的原因与修复见 [Issue #2](https://github.com/anan322764/wenyuan/issues/2)：`node --test` 把 `scripts/smoke-test.mjs` 当成测试文件执行，而它需要手工启动的后端服务；
-- 修复提交 `5ab9dd2` 将测试脚本收窄为 `node --test "test/**/*.test.js"`；
-- CI 配置：Node 24、`npm ci`、`npm test`、`npm run lint`、`npm run build`，以及「功能测试（接口冒烟）」步骤（启动后端 → 等待 `/api/health` → 执行 `node scripts/smoke-test.mjs`）。
-
-> 后续的过程文档 PR 与功能改动 PR 同样会触发 CI，结果可在对应 PR 的 Checks 中查看。
+- 当前运行记录：https://github.com/anan322764/wenyuan/actions
+- 历史记录：首次 CI 因 `node --test` 把 `scripts/smoke-test.mjs` 当成测试文件而失败，修复后通过（见 [Issue #2](https://github.com/anan322764/wenyuan/issues/2) 与修复提交 `5ab9dd2`）。
 
 ## 4. 功能验收（手工走查）
 
@@ -131,8 +123,8 @@ $ node scripts/smoke-test.mjs
 
 | Issue | 现象 | 根因 | 修复 | 验证 |
 | --- | --- | --- | --- | --- |
-| [#2](https://github.com/anan322764/wenyuan/issues/2) | CI 的「单元测试」步骤失败，日志指向 `scripts/smoke-test.mjs` | `node --test` 默认把 `-test.mjs` 结尾的脚本也当测试，而该脚本需要本机服务 | `5ab9dd2` 收窄 `npm test` 范围 | run #3、#4、#5 均为 success |
-| [#3](https://github.com/anan322764/wenyuan/issues/3) | 报告统计逻辑内联在路由中，无法单测 | `buildReport()` 直接计算平均分 / 掌握数 / 弱项 | PR #1 抽出 `summarizeAnswers()`，新增 7 个用例 | `npm test` 30/30（`e08e10c` 之后） |
+| [#2](https://github.com/anan322764/wenyuan/issues/2) | CI 的「单元测试」步骤失败，日志指向 `scripts/smoke-test.mjs` | `node --test` 默认把 `-test.mjs` 结尾的脚本也当测试，而该脚本需要本机服务 | `5ab9dd2` 收窄 `npm test` 范围 | CI 运行 均为 success |
+| [#3](https://github.com/anan322764/wenyuan/issues/3) | 报告统计逻辑内联在路由中，无法单测 | `buildReport()` 直接计算平均分 / 掌握数 / 弱项 | PR 抽出 `summarizeAnswers()`，新增 7 个用例 | `npm test` 30/30（`b2763d9` 之后） |
 | [#4](https://github.com/anan322764/wenyuan/issues/4) | main 无分支保护，CI 红灯仍可合并 | 未配置分支保护 | 为 main 启用 required status checks | PowerShell / API 查询 `protected: true` |
 
 ## 6. 已知限制

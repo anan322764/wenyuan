@@ -12,7 +12,7 @@
 | 2. 需求契约化 | 原始需求 | **AI**：提炼需求，生成结构化契约与 Given-When-Then 验收标准；**人**：审核需求范围、验收标准、功能边界 | 需求契约（README「需求契约」）+ AI 协作规范 `prompt_contract.md` | 验收标准清晰、可测试，能对应到测试文件 | README / Issue 模板（`.github/ISSUE_TEMPLATE/feature.yml`） |
 | 3. 原型与设计 | 需求契约 | **AI**：辅助画页面草图、给出接口设计、数据表结构方案；**人**：确认页面流程、数据结构、技术栈（前端 + 后端） | 页面草图、接口说明、数据库设计（`docs/DESIGN.md`、`docs/architecture.png`） | 整体方案小组确认完毕 | 设计文档 + 架构图 |
 | 4. 本地协同开发 | 设计文档 + 契约 | **AI**：辅助编写前端页面、后端接口、代码补全、报错调试；**人**：核对业务逻辑、抽查功能、代码规范 | 可运行的问源 Web 代码、本地自测记录 | 本地可以正常运行、基础功能可用 | VS Code + Git 本地仓库；`npm run dev`；`scripts/doctor.mjs` 自检 |
-| 5. 版本协作 & PR | 可运行代码 | **AI**：辅助编写符合 Conventional Commits 的提交信息与 PR 描述；**人**：在特性分支开发、提交 PR、小组代码评审、决定合并 | commit 记录、PR 评审记录（`docs/REVIEW.md`、PR #1） | 评审通过，等待 CI 检查 | Git 分支 + GitHub PR；Issue 模板 / PR 模板 |
+| 5. 版本协作 & PR | 可运行代码 | **AI**：辅助编写符合 Conventional Commits 的提交信息与 PR 描述；**人**：在特性分支开发、提交 PR、小组代码评审、决定合并 | commit 记录、PR 评审记录（`docs/REVIEW.md`、PR） | 评审通过，等待 CI 检查 | Git 分支 + GitHub PR；Issue 模板 / PR 模板 |
 | 6. 测试 + CI 自动化 | PR / 代码变更 | **AI**：辅助编写单元测试、生成测试用例、分析报错日志；**人**：检查测试结果、排查 CI 流水线报错、确认测试是否达标 | 单元测试代码（`test/`）、接口冒烟结果、CI 运行结果（Actions） | 测试通过，CI 绿灯 | `npm test`、`npm run lint`、`npm run build`、`scripts/smoke-test.mjs`；GitHub Actions；缺陷跟踪用 GitHub Issues |
 
 > 说明：图中的顺序是「先契约、再实现、后测试 + CI」；实际执行时 CI 从 PR 创建起就会运行，测试与实现通过 PR 反复迭代，这属于同一流程内的反馈循环。
