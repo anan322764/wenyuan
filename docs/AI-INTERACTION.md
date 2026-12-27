@@ -19,7 +19,7 @@
 | P5 | 重构 + 测试（PR #1） | 「把 `buildReport()` 里的统计逻辑抽成纯函数 `summarizeAnswers()`，保持行为不变；补 7 个边界用例（空数据、未作答、取整、阈值、去重、顺序、满分）；开特性分支，用 Conventional Commits 提交。」 | `server/scoring.js`、`server/index.js`、`test/report.test.js`、README US-8 | 确认未作答口径与原实现一致；补「60 分不算复习」断言 |
 | P6 | 持续集成 | 「为仓库添加 GitHub Actions：push 到 main 与所有 PR 触发；Node 24；`npm ci` 后依次 `npm test`、`npm run lint`、`npm run build`；只读权限。」 | `.github/workflows/ci.yml` | 确认锁定文件可用、三步骤顺序合理 |
 | P7 | CI 排障 | 「CI 在单元测试步骤失败，日志显示 `test at scripts/smoke-test.mjs:1:1`。找出原因并修复，不要改业务代码。」 | 定位 `node --test` 的自动发现规则，修改 `package.json` 的 test 脚本 | 确认只改测试范围、smoke-test 仍可手动运行 |
-| P8 | 过程文档补齐 | 「按课程个人大作业要求与仓库现状，补齐缺失的过程性文档（Spec、设计、工作流、测试报告、AI 记录、反思、贡献说明），并补充 Issue 跟踪与代码审查记录。」 | `docs/` 下各文档、Issue #2–#4 | 本人补充姓名 / 学号 / 个人职责，组内复核 |
+| P8 | 过程文档补齐 | 「按课程个人大作业要求与仓库现状，补齐缺失的过程性文档（Spec、设计、工作流、测试报告、AI 记录、反思、贡献说明），并补充 Issue 跟踪与代码审查记录。」 | `docs/` 下各文档、Issue #2–#4 | 本人补充个人职责，组内复核（个人材料另行提交） |
 | P9 | 图表入库 | 「把工作流图和系统架构图加入仓库，并在 README 引用。」 | `docs/ai-workflow.jpg`、`docs/architecture.png`、README「工作流与架构」 | 核对图中阶段与仓库实际一致 |
 
 ## 2. 交互记录（时间线）
